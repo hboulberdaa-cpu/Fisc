@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Les Bénéfices Industriels et Commerciaux (BIC) en Algérie</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2980, #26d0ce);
+            color: var(--dark-color);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .presentation-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .presentation-header {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .presentation-title {
+            color: var(--primary-color);
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .presentation-subtitle {
+            color: var(--secondary-color);
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+        }
+        
+        .authors {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .author {
+            background: var(--light-color);
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            color: var(--primary-color);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .slides-container {
+            position: relative;
+            min-height: 600px;
+            margin-bottom: 40px;
+        }
+        
+        .slide {
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            opacity: 0;
+            transform: translateX(100px);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1;
+        }
+        
+        .slide.active {
+            opacity: 1;
+            transform: translateX(0);
+            z-index: 2;
+        }
+        
+        .slide-header {
+            border-bottom: 3px solid var(--secondary-color);
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .slide-title {
+            color: var(--primary-color);
+            font-size: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .slide-number {
+            background: var(--secondary-color);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .slide-content {
+            font-size: 1.2rem;
+            line-height: 1.7;
+        }
+        
+        .slide-content h3 {
+            color: var(--primary-color);
+            margin: 25px 0 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px dashed #ddd;
+        }
+        
+        .slide-content ul, .slide-content ol {
+            padding-left: 25px;
+            margin-bottom: 20px;
+        }
+        
+        .slide-content li {
+            margin-bottom: 10px;
+            position: relative;
+        }
+        
+        .slide-content li:before {
+            content: "•";
+            color: var(--secondary-color);
+            font-weight: bold;
+            font-size: 1.5rem;
+            position: absolute;
+            left: -20px;
+            top: -2px;
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-left: 5px solid var(--secondary-color);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 25px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .tax-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .tax-table th {
+            background: var(--primary-color);
+            color: white;
+            padding: 18px 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        .tax-table td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .tax-table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        .tax-table tr:hover {
+            background-color: #e9ecef;
+        }
+        
+        .calculation-box {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 25px 0;
+            border: 2px solid var(--secondary-color);
+        }
+        
+        .calculation-formula {
+            font-family: 'Courier New', monospace;
+            background: #2c3e50;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            overflow-x: auto;
+            font-size: 1.1rem;
+        }
+        
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+        }
+        
+        .nav-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .nav-btn:hover {
+            background: var(--secondary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+        }
+        
+        .nav-btn:disabled {
+            background: #95a5a6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .progress-container {
+            width: 100%;
+            height: 8px;
+            background: #ddd;
+            border-radius: 4px;
+            margin-top: 30px;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary-color), var(--success-color));
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        .slide-indicators {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #bdc3c7;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .indicator.active {
+            background: var(--secondary-color);
+            transform: scale(1.3);
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 25px;
+            color: white;
+            font-size: 1rem;
+            margin-top: 30px;
+        }
+        
+        .footer a {
+            color: white;
+            text-decoration: underline;
+        }
+        
+        .footer a:hover {
+            color: var(--light-color);
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .presentation-title {
+                font-size: 2rem;
+            }
+            
+            .presentation-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .slide {
+                padding: 25px;
+            }
+            
+            .slide-title {
+                font-size: 1.6rem;
+            }
+            
+            .nav-btn {
+                padding: 12px 20px;
+                font-size: 1rem;
+            }
+            
+            .tax-table {
+                font-size: 0.9rem;
+            }
+            
+            .calculation-formula {
+                font-size: 0.9rem;
+                padding: 10px;
+            }
+        }
+        
+        /* Animation for special elements */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-in {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+        
+        .important-note {
+            background: #fff3cd;
+            border-left: 5px solid var(--warning-color);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .definition-box {
+            background: #e8f4fc;
+            border: 2px solid var(--secondary-color);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .icon {
+            color: var(--secondary-color);
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <header class="presentation-header">
+            <h1 class="presentation-title">Les Bénéfices Industriels et Commerciaux (BIC) en Algérie</h1>
+            <p class="presentation-subtitle">Projet académique - Fiscalité algérienne</p>
+            
+            <div class="authors">
+                <div class="author">Lamrani Manel</div>
+                <div class="author">Frih Oudjdane Abrar</div>
+                <div class="author">Berrehal Soundous</div>
+                <div class="author">Redaoui Malak Amani</div>
+            </div>
+            
+            <p style="margin-top: 20px; color: #7f8c8d; font-style: italic;">
+                Présentation interactive sur le régime fiscal des BIC en Algérie
+            </p>
+        </header>
+        
+        <div class="slides-container">
+            <!-- Slide 1: Introduction -->
+            <div class="slide active" id="slide1">
+                <div class="slide-header">
+                    <h2 class="slide-title">
+                        <span class="slide-number">1</span>
+                        <span>Introduction</span>
+                    </h2>
+                    <div class="slide-controls">
+                        <i class="fas fa-book icon"></i>
+                    </div>
+                </div>
+                
+                <div class="slide-content">
+                    <div class="definition-box">
+                        <h3><i class="fas fa-info-circle icon"></i> L'Impôt sur le Revenu Global (IRG)</h3>
+                        <p>Apparu en Algérie au début des années 1990, l'IRG est un impôt direct qui concerne toutes les personnes physiques bénéficiant de revenus, quel que soit leur type.</p>
+                    </div>
+                    
+                    <p>Selon l'article 2 de la loi de finance 2022, il existe en Algérie sept (07) catégories de revenus imposables :</p>
+                    
+                    <div class="highlight-box">
+                        <ul>
+                            <li><strong>Les bénéfices industriels et commerciaux (BIC)</strong></li>
+                            <li>Les bénéfices des professions non commerciales (BNC)</li>
+                            <li>Les revenus agricoles</li>
+                            <li>Les revenus fonciers</li>
+                            <li>Les revenus des capitaux mobiliers</li>
+                            <li>Traitements et salaires</li>
+                            <li>Plus-values de cession</li>
+                        </ul>
+                    </div>
+                    
+                    <p>Cette présentation se concentrera sur le régime des <strong>Bénéfices Industriels et Commerciaux (BIC)</strong>, qui constitue l'une des principales catégories de l'IRG.</p>
+                </div>
+            </div>
+            
+            <!-- Slide 2: Définition -->
+            <div class="slide" id="slide2">
+                <div class="slide-header">
+                    <h2 class="slide-title">
+                        <span class="slide-number">2</span>
+                        <span>Définition de l'IRG-BIC</span>
+                    </h2>
+                    <div class="slide-controls">
+                        <i class="fas fa-gavel icon"></i>
+                    </div>
+                </div>
+                
+                <div class="slide-content">
+                    <div class="definition-box">
+                        <h3><i class="fas fa-file-contract icon"></i> Définition légale</h3>
+                        <p>Sont considérés comme bénéfices industriels et commerciaux, pour l'application de l'impôt sur le revenu :</p>
+                        <p><strong>Les bénéfices réalisés par les personnes physiques et provenant de l'exercice d'une activité commerciale, industrielle, artisanale ou ceux réalisés au titre des activités minières ou en résultant.</strong></p>
+                    </div>
+                    
+                    <div class="highlight-box">
+                        <h4><i class="fas fa-briefcase icon"></i> Activités concernées :</h4>
+                        <ul>
+                            <li>Activités commerciales (vente, négoce)</li>
+                            <li>Activités industrielles (transformation, production)</li>
+                            <li>Activités artisanales</li>
+                            <li>Activités minières</li>
+                            <li>Activités connexes aux catégories précédentes</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="important-note">
+                        <h4><i class="fas fa-exclamation-circle icon"></i> Point important :</h4>
+                        <p>Le régime BIC s'applique spécifiquement aux <strong>personnes physiques</strong>. Les sociétés (personnes morales) relèvent d'un régime fiscal différent (Impôt sur les Sociétés).</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 3: Champ d'application -->
+            <div class="slide" id="slide3">
+                <div class="slide-header">
+                    <h2 class="slide-title">
+                        <span class="slide-number">3</span>
+                        <span>Champ d'application</span>
+                    </h2>
+                    <div class="slide-controls">
+                        <i class="fas fa-map-marked-alt icon"></i>
+                    </div>
+                </div>
+                
+                <div class="slide-content">
+                    <p>Le régime BIC s'applique obligatoirement aux contribuables dont le chiffre d'affaires annuel excède <strong>huit millions de dinars (8.000.000 DA)</strong>.</p>
+                    
+                    <div class="highlight-box">
+                        <h4><i class="fas fa-users icon"></i> Personnes concernées :</h4>
+                        <ul>
+                            <li>Personnes physiques exerçant une activité commerciale, industrielle ou artisanale</li>
+                            <li>Intermédiaires pour l'achat/vente d'immeubles ou fonds de commerce</li>
+                            <li>Titulaires de promesses unilatérales de vente</li>
+                            <li>Exploitants d'établissements commerciaux ou industriels</li>
+                            <li>Adjudicataires, concessionnaires ou exploitants agricoles de droits communaux</li>
+                            <li>Éleveurs de volailles/lapins à dimension industrielle</li>
+                            <li>Exploitants de salins, lacs salés, marais salants</li>
+                            <li>Marins pêcheurs, patrons pêcheurs, armateurs</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="important-note">
+                        <h4><i class="fas fa-hand-point-right icon"></i> Option pour le régime réel :</h4>
+                        <p>Pour les contribuables relevant du régime de l'Impôt Forfaitaire Unique (IFU), une demande d'option pour le régime réel doit être notifiée au service des impôts avant le <strong>1er février</strong> de la première année. Cette option est irrévocable.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 4: Taux d'imposition -->
+            <div class="slide" id="slide4">
+                <div class="slide-header">
+                    <h2 class="slide-title">
+                        <span class="slide-number">4</span>
+                        <span>Taux d'imposition</span>
+                    </h2>
+                    <div class="slide-controls">
+                        <i class="fas fa-chart-line icon"></i>
+                    </div>
+                </div>
+                
+                <div class="slide-content">
+                    <p>Les revenus BIC sont imposés selon un barème progressif par tranches :</p>
+                    
+                    <table class="tax-table">
+                        <thead>
+                            <tr>
+                                <th>Taux d'imposition</th>
+                                <th>Tranche de revenu (DA)</th>
+                                <th>Imposition</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>0%</strong></td>
+                                <td>Jusqu'à 240 000 DA</td>
+                                <td>Exonéré</td>
+                            </tr>
+                            <tr>
+                                <td><strong>23%</strong></td>
+                                <td>240 001 DA à 480 000 DA</td>
+                                <td>Progressive</td>
+                            </tr>
+                            <tr>
+                                <td><strong>27%</strong></td>
+                                <td>480 001 DA à 960 000 DA</td>
+                                <td>Progressive</td>
+                            </tr>
+                            <tr>
+                                <td><strong>30%</strong></td>
+                                <td>960 001 DA à 1 920 000 DA</td>
+                                <td>Progressive</td>
+                            </tr>
+                            <tr>
+                                <td><strong>33%</strong></td>
+                                <td>1 920 001 DA à 3 840 000 DA</td>
+                                <td>Progressive</td>
+                            </tr>
+                            <tr>
+                                <td><strong>35%</strong></td>
+                                <td>Au-delà de 3 840 000 DA</td>
+                                <td>Progressive</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <div class="calculation-box">
+                        <h4><i class="fas fa-calculator icon"></i> Exemple de calcul :</h4>
+                        <p>Pour un revenu annuel de <strong>2 500 000 DA</strong> :</p>
+                        
+                        <div class="calculation-formula">
+                            <p>0% sur 240 000 DA = 0 DA</p>
+                            <p>23% sur 240 000 DA = 55 200 DA</p>
+                            <p>27% sur 480 000 DA = 129 600 DA</p>
+                            <p>30% sur 960 000 DA = 288 000 DA</p>
+                            <p>33% sur 580 000 DA = 191 400 DA</p>
+                            <p><strong>Total impôt = 664 200 DA</strong></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 5: Bénéfice imposable -->
+            <div class="slide" id="slide5">
+                <div class="slide-header">
+                    <h2 class="slide-title">
+                        <span class="slide-number">5</span>
+                        <span>Bénéfice imposable</span>
+                    </h2>
+                    <div class="slide-controls">
+                        <i class="fas fa-balance-scale icon"></i>
+                    </div>
+                </div>
+                
+                <div class="slide-content">
+                    <p>Le bénéfice imposable est déterminé à partir du résultat comptable, avec les ajustements fiscaux nécessaires :</p>
+                    
+                    <div class="calculation-formula">
+                        <p><strong>Bénéfice imposable = Produits - Charges déductibles + Charges non déductibles</strong></p>
+                    </div>
+                    
+                    <div class="highlight-box">
+                        <h4><i class="fas fa-plus-circle icon"></i> Produits imposables :</h4>
+                        <ul>
+                            <li>Chiffre d'affaires (ventes, prestations de services)</li>
+                            <li>Subventions d'exploitation</li>
+                            <li>Produits financiers</li>
+                            <li>Reprises sur provisions</li>
+                            <li>Produits divers</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="highlight-box">
+                        <h4><i class="fas fa-minus-circle icon"></i> Charges déductibles :</h4>
+                        <ul>
+                            <li>Achats de marchandises</li>
+                            <li>Charges sociales (impôts et taxes)</li>
+                            <li>Frais généraux (salaires, loyers...)</li>
+                            <li>Charges financières</li>
+                            <li>Dotations aux amortissements</li>
+                            <li>Provisions</li>
+                            <li>Report déficitaire (sur 4 exercices maximum)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="important-note">
+                        <h4><i class="fas fa-ban icon"></i> Charges non déductibles :</h4>
+                        <p>Amendes, pénalités, cadeaux (sauf publicitaires limités), dons (sauf humanitaires), frais de réception non justifiés, etc.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 6: Réductions et exonérations -->
+            <div class="slide" id="slide6">
+                <div class="slide-header">
+                    <h2 class="slide-title">
+                        <span class="slide-number">6</span>
+                        <span>Réductions et exonérations</span>
+                    </h2>
+                    <div class="slide-controls">
+                        <i class="fas fa-percentage icon"></i>
+                    </div>
+                </div>
+                
+                <div class="slide-content">
+                    <h3>Abattements spécifiques :</h3>
+                    
+                    <table class="tax-table">
+                        <thead>
+                            <tr>
+                                <th>Activité/Bénéficiaire</th>
+                                <th>Abattement</th>
+                                <th>Conditions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Boulangerie (production de pain)</td>
+                                <td><strong>35%</strong></td>
+                                <td>Sur les bénéfices de l'activité</td>
+                            </tr>
+                            <tr>
+                                <td>Réinvestissement des bénéfices</td>
+                                <td><strong>30%</strong></td>
+                                <td>Bénéfices réinvestis l'année suivante</td>
+                            </tr>
+                            <tr>
+                                <td>Jeunes promoteurs (1ère année)</td>
+                                <td><strong>70%</strong></td>
+                                <td>Après période d'exonération</td>
+                            </tr>
+                            <tr>
+                                <td>Jeunes promoteurs (2ème année)</td>
+                                <td><strong>50%</strong></td>
+                                <td>Après période d'exonération</td>
+                            </tr>
+                            <tr>
+                                <td>Jeunes promoteurs (3ème année)</td>
+                                <td><strong>25%</strong></td>
+                                <td>Après période d'exonération</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <h3>Exonérations permanentes :</h3>
+                    <ul>
+                        <li>Associations de personnes à besoins spécifiques</li>
+                        <li>Groupes théâtraux (sur leurs recettes)</li>
+                        <li>Activités liées au lait cru destiné à la consommation</li>
+                        <li>Exportations (si revenus rapatriés en devises)</li>
+                    </ul>
+                    
+                    <h3>Exonérations temporaires :</h3>
+                    <ul>
+                        <li>Artisanats traditionnels : <strong>10 ans</strong></li>
+                        <li>Incubateurs labellisés : <strong>2 ans</strong></li>
+                        <li>Start-ups labellisées : <strong>4 ans</strong> (+1 an renouvelable)</li>
+                        <li>Zones à promouvoir : <strong>6 ans</strong> (+2 ans avec embauche)</li>
+                        <li>Régions du Sud et Hauts-Plateaux : <strong>10 ans</strong></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Slide 7: Obligations -->
+            <div class="slide" id="slide7">
+                <div class="slide-header">
+                    <h2 class="slide-title">
+                        <span class="slide-number">7</span>
+                        <span>Obligations déclaratives</span>
+                    </h2>
+                    <div class="slide-controls">
+                        <i class="fas fa-tasks icon"></i>
+                    </div>
+                </div>
+                
+                <div class="slide-content">
+                    <div class="definition-box">
+                        <h3><i class="fas fa-id-card icon"></i> Immatriculation et NIF</h3>
+                        <p>Toute personne physique exerçant une activité commerciale, industrielle ou artisanale doit demander un Numéro d'Identification Fiscale (NIF) dans les <strong>30 jours</strong> suivant le début d'activité.</p>
+                    </div>
+                    
+                    <h3>Principales déclarations :</h3>
+                    
+                    <table class="tax-table">
+                        <thead>
+                            <tr>
+                                <th>Déclaration</th>
+                                <th>Délai</th>
+                                <th>Formulaire</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Déclaration d'existence</td>
+                                <td>30 jours après début d'activité</td>
+                                <td>Série G n°8</td>
+                            </tr>
+                            <tr>
+                                <td>Déclaration spéciale du bénéfice net</td>
+                                <td>30 avril chaque année</td>
+                                <td>Série G n°11</td>
+                            </tr>
+                            <tr>
+                                <td>Déclaration du revenu global</td>
+                                <td>30 avril chaque année</td>
+                                <td>G1</td>
+                            </tr>
+                            <tr>
+                                <td>Liasse fiscale</td>
+                                <td>1er mai année N+1</td>
+                                <td>13 tableaux + bilan</td>
+                            </tr>
+                            <tr>
+                                <td>Paiement acomptes IRG/BIC</td>
+                                <td>20 mars et 20 juin</td>
+                                <td>G50</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <div class="important-note">
+                        <h4><i class="fas fa-exclamation-triangle icon"></i> Obligations comptables :</h4>
+                        <p>Les contribuables doivent tenir une comptabilité régulière et conserver tous documents (factures, livres comptables, bilans) pendant <strong>10 ans</strong>.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 8: Modalités de paiement -->
+            <div class="slide" id="slide8">
+                <div class="slide-header">
+                    <h2 class="slide-title">
+                        <span class="slide-number">8</span>
+                        <span>Modalités de paiement</span>
+                    </h2>
+                    <div class="slide-controls">
+                        <i class="fas fa-money-check-alt icon"></i>
+                    </div>
+                </div>
+                
+                <div class="slide-content">
+                    <div class="definition-box">
+                        <p>Les nouveaux contribuables sont dispensés du paiement des acomptes provisionnels pour leur première année d'activité (article 26 LF 2025).</p>
+                    </div>
+                    
+                    <h3>Calendrier des acomptes provisionnels :</h3>
+                    
+                    <table class="tax-table">
+                        <thead>
+                            <tr>
+                                <th>Acompte</th>
+                                <th>Calcul</th>
+                                <th>Date limite de paiement</th>
+                                <th>Formulaire</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Acompte 1</strong></td>
+                                <td>30% de l'impôt de l'année N-2</td>
+                                <td>20 mars de l'année N</td>
+                                <td>G50</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Acompte 2</strong></td>
+                                <td>30% de l'impôt de l'année N-1</td>
+                                <td>20 juin de l'année N</td>
+                                <td>G50</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Solde de liquidation</strong></td>
+                                <td>Impôt total - cumul des acomptes</td>
+                                <td>20 mai de l'année N+1</td>
+                                <td>G50 + G11</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <div class="important-note">
+                        <h4><i class="fas fa-info-circle icon"></i> Minimum d'imposition :</h4>
+                        <p>Le montant minimum d'imposition est fixé à <strong>10 000 DA</strong> par exercice, quel que soit le résultat réalisé.</p>
+                    </div>
+                    
+                    <div class="calculation-box">
+                        <h4><i class="fas fa-calculator icon"></i> Exemple de calcul des acomptes :</h4>
+                        <p>Si l'impôt N-2 = 200 000 DA et l'impôt N-1 = 250 000 DA :</p>
+                        <div class="calculation-formula">
+                            <p>Acompte 1 = 30% × 200 000 = 60 000 DA (à payer avant le 20 mars)</p>
+                            <p>Acompte 2 = 30% × 250 000 = 75 000 DA (à payer avant le 20 juin)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 9: Territorialité -->
+            <div class="slide" id="slide9">
+                <div class="slide-header">
+                    <h2 class="slide-title">
+                        <span class="slide-number">9</span>
+                        <span>Territorialité de l'IRG</span>
+                    </h2>
+                    <div class="slide-controls">
+                        <i class="fas fa-globe-africa icon"></i>
+                    </div>
+                </div>
+                
+                <div class="slide-content">
+                    <div class="definition-box">
+                        <h3><i class="fas fa-map-pin icon"></i> Principe général</h3>
+                        <p>Selon l'article 12 du CIDTA : sont imposables en Algérie tous les revenus tirés d'une activité exercée sur le territoire algérien, qu'ils soient réalisés par des personnes physiques résidentes ou non-résidentes.</p>
+                    </div>
+                    
+                    <h3>Cas particuliers :</h3>
+                    
+                    <div class="highlight-box">
+                        <h4><i class="fas fa-user-tie icon"></i> Résidents fiscaux algériens avec revenus à l'étranger :</h4>
+                        <p>Les revenus commerciaux perçus à l'étranger ne sont pas imposables en Algérie, sauf en cas d'accords fiscaux internationaux (avec mécanisme de crédit d'impôt).</p>
+                    </div>
+                    
+                    <div class="highlight-box">
+                        <h4><i class="fas fa-building icon"></i> Entreprises étrangères opérant en Algérie :</h4>
+                        <p>Si elles ont un établissement stable en Algérie (succursale, filiale, bureau avec activité commerciale), elles sont imposables sur les bénéfices générés localement.</p>
+                    </div>
+                    
+                    <div class="important-note">
+                        <h4><i class="fas fa-handshake icon"></i> Conventions fiscales internationales :</h4>
+                        <p>L'Algérie a signé plusieurs conventions pour éviter la double imposition. Ces conventions prévoient généralement que les impôts payés en Algérie peuvent être déduits sous forme de crédit d'impôt dans le pays d'origine.</p>
+                    </div>
+                    
+                    <div class="highlight-box">
+                        <h4><i class="fas fa-exchange-alt icon"></i> Prestations de services depuis l'étranger :</h4>
+                        <p>Une retenue à la source de 24% est appliquée sur les paiements à une entreprise étrangère sans établissement stable en Algérie. Cette retenue couvre l'IRG/BIC, la TVA et la TAP.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 10: Pénalités et conclusion -->
+            <div class="slide" id="slide10">
+                <div class="slide-header">
+                    <h2 class="slide-title">
+                        <span class="slide-number">10</span>
+                        <span>Pénalités et Conclusion</span>
+                    </h2>
+                    <div class="slide-controls">
+                        <i class="fas fa-gavel icon"></i>
+                    </div>
+                </div>
+                
+                <div class="slide-content">
+                    <h3>Pénalités fiscales :</h3>
+                    
+                    <table class="tax-table">
+                        <thead>
+                            <tr>
+                                <th>Manquement</th>
+                                <th>Pénalité</th>
+                                <th>Remarques</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Retard déclaration ≤ 1 mois</td>
+                                <td>10% de l'impôt dû</td>
+                                <td>25 000 DA si exonération/déficit</td>
+                            </tr>
+                            <tr>
+                                <td>Retard 1 à 2 mois</td>
+                                <td>20% de l'impôt dû</td>
+                                <td>50 000 DA si exonération/déficit</td>
+                            </tr>
+                            <tr>
+                                <td>Retard > 2 mois</td>
+                                <td>25% de l'impôt dû</td>
+                                <td>100 000 DA si exonération/déficit</td>
+                            </tr>
+                            <tr>
+                                <td>Absence déclaration après rappel</td>
+                                <td>Taxation d'office + 25%</td>
+                                <td>Bénéfice fixé automatiquement</td>
+                            </tr>
+                            <tr>
+                                <td>Déclaration erronée</td>
+                                <td>10% à 100% selon montant éludé</td>
+                                <td>+50% à 100% en cas de fraude</td>
+                            </tr>
+                            <tr>
+                                <td>Non-paiement acomptes</td>
+                                <td>Majoration de 10%</td>
+                                <td>Sur montant des acomptes dus</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <div class="definition-box">
+                        <h3><i class="fas fa-flag-checkered icon"></i> Conclusion</h3>
+                        <p>Le régime des Bénéfices Industriels et Commerciaux (BIC) constitue un pilier important du système fiscal algérien. Sa maîtrise nécessite une compréhension approfondie des règles d'assiette, des taux progressifs, des obligations déclaratives et des mécanismes de réduction et d'exonération.</p>
+                        <p>Une bonne gestion fiscale des activités commerciales, industrielles et artisanales permet non seulement de se conformer à la législation, mais aussi d'optimiser la charge fiscale grâce aux différents abattements et exonérations prévus par la loi.</p>
+                    </div>
+                    
+                    <div class="highlight-box">
+                        <h4><i class="fas fa-book icon"></i> Références :</h4>
+                        <ul>
+                            <li>Code des Impôts Directs et Taxes Assimilées (CIDTA)</li>
+                            <li>Lois de finances 2022 à 2025</li>
+                            <li>Site officiel de la Direction Générale des Impôts (DGI)</li>
+                            <li>Réglementation fiscale algérienne en vigueur</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Navigation and progress -->
+        <div class="nav-buttons">
+            <button id="prevBtn" class="nav-btn" disabled>
+                <i class="fas fa-arrow-left"></i> Précédent
+            </button>
+            
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            
+            <button id="nextBtn" class="nav-btn">
+                Suivant <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+        
+        <div class="slide-indicators" id="slideIndicators">
+            <!-- Indicators will be generated by JavaScript -->
+        </div>
+        
+        <div class="footer">
+            <p><i class="fas fa-graduation-cap"></i> Projet académique sur la fiscalité algérienne - 2024</p>
+            <p>Présentation interactive sur les Bénéfices Industriels et Commerciaux (BIC)</p>
+            <p>Cette présentation peut être intégrée sur n'importe quel site web gratuitement</p>
+        </div>
+    </div>
+    
+    <script>
+        // Presentation logic
+        document.addEventListener('DOMContentLoaded', function() {
+            const slides = document.querySelectorAll('.slide');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const progressBar = document.getElementById('progressBar');
+            const slideIndicators = document.getElementById('slideIndicators');
+            let currentSlide = 0;
+            
+            // Create indicators
+            slides.forEach((_, index) => {
+                const indicator = document.createElement('div');
+                indicator.className = 'indicator';
+                if (index === 0) indicator.classList.add('active');
+                indicator.addEventListener('click', () => goToSlide(index));
+                slideIndicators.appendChild(indicator);
+            });
+            
+            // Initialize
+            updateButtons();
+            updateProgress();
+            
+            // Next button click
+            nextBtn.addEventListener('click', () => {
+                if (currentSlide < slides.length - 1) {
+                    currentSlide++;
+                    showSlide();
+                }
+            });
+            
+            // Previous button click
+            prevBtn.addEventListener('click', () => {
+                if (currentSlide > 0) {
+                    currentSlide--;
+                    showSlide();
+                }
+            });
+            
+            // Keyboard navigation
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight' || e.key === ' ') {
+                    nextBtn.click();
+                } else if (e.key === 'ArrowLeft') {
+                    prevBtn.click();
+                }
+            });
+            
+            // Swipe support for touch devices
+            let touchStartX = 0;
+            let touchEndX = 0;
+            
+            document.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+            });
+            
+            document.addEventListener('touchend', (e) => {
+                touchEndX = e.changedTouches[0].screenX;
+                handleSwipe();
+            });
+            
+            function handleSwipe() {
+                const swipeThreshold = 50;
+                const diff = touchStartX - touchEndX;
+                
+                if (Math.abs(diff) > swipeThreshold) {
+                    if (diff > 0) {
+                        // Swipe left - next slide
+                        nextBtn.click();
+                    } else {
+                        // Swipe right - previous slide
+                        prevBtn.click();
+                    }
+                }
+            }
+            
+            function showSlide() {
+                // Hide all slides
+                slides.forEach(slide => {
+                    slide.classList.remove('active');
+                });
+                
+                // Show current slide
+                slides[currentSlide].classList.add('active');
+                
+                // Update indicators
+                document.querySelectorAll('.indicator').forEach((indicator, index) => {
+                    if (index === currentSlide) {
+                        indicator.classList.add('active');
+                    } else {
+                        indicator.classList.remove('active');
+                    }
+                });
+                
+                // Update buttons
+                updateButtons();
+                
+                // Update progress bar
+                updateProgress();
+                
+                // Add animation to content
+                const content = slides[currentSlide].querySelector('.slide-content');
+                content.classList.add('animate-in');
+                setTimeout(() => {
+                    content.classList.remove('animate-in');
+                }, 600);
+            }
+            
+            function updateButtons() {
+                prevBtn.disabled = currentSlide === 0;
+                nextBtn.disabled = currentSlide === slides.length - 1;
+                
+                // Update next button text on last slide
+                if (currentSlide === slides.length - 1) {
+                    nextBtn.innerHTML = '<i class="fas fa-redo"></i> Recommencer';
+                    nextBtn.onclick = () => goToSlide(0);
+                } else {
+                    nextBtn.innerHTML = 'Suivant <i class="fas fa-arrow-right"></i>';
+                    nextBtn.onclick = null;
+                    nextBtn.addEventListener('click', () => {
+                        if (currentSlide < slides.length - 1) {
+                            currentSlide++;
+                            showSlide();
+                        }
+                    });
+                }
+            }
+            
+            function updateProgress() {
+                const progress = ((currentSlide + 1) / slides.length) * 100;
+                progressBar.style.width = `${progress}%`;
+            }
+            
+            function goToSlide(index) {
+                currentSlide = index;
+                showSlide();
+            }
+            
+            // Add animation to elements when they come into view
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate-in');
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe all elements with class 'highlight-box', 'calculation-box', etc.
+            document.querySelectorAll('.highlight-box, .calculation-box, .definition-box, .important-note').forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
